@@ -1,0 +1,148 @@
+@import url("https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 22 0.03 45;
+    --foreground: 25 0.05 30;
+    --card: 23 0.04 55;
+    --card-foreground: 25 0.05 30;
+    --popover: 22 0.03 45;
+    --popover-foreground: 25 0.05 30;
+    --primary: 35 0.12 320;
+    --primary-foreground: 95 0.02 60;
+    --secondary: 75 0.05 350;
+    --secondary-foreground: 25 0.05 30;
+    --muted: 80 0.04 40;
+    --muted-foreground: 50 0.04 30;
+    --accent: 70 0.08 55;
+    --accent-foreground: 25 0.05 30;
+    --destructive: 50 0.2 25;
+    --destructive-foreground: 95 0.02 60;
+    --border: 75 0.06 10;
+    --input: 75 0.06 10;
+    --ring: 35 0.12 320;
+    --radius: 1rem;
+
+    /* Custom theme tokens */
+    --cream: 94 0.03 60;
+    --blush: 92 0.04 15;
+    --mauve: 72 0.1 330;
+    --plum: 35 0.18 315;
+    --gold: 78 0.14 75;
+    --dusty-rose: 68 0.1 10;
+    --caramel: 60 0.1 55;
+  }
+
+  html {
+    direction: rtl;
+  }
+
+  body {
+    @apply bg-cream text-foreground font-urdu;
+    direction: rtl;
+  }
+}
+
+/* Petal animations */
+@keyframes floatDown {
+  0% {
+    transform: translateY(-10vh) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.8;
+  }
+  90% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateY(110vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+@keyframes sway {
+  0%,
+  100% {
+    margin-right: 0px;
+  }
+  50% {
+    margin-right: 40px;
+  }
+}
+
+@keyframes glowPulse {
+  0%,
+  100% {
+    text-shadow: 0 0 30px oklch(78% 0.14 75 / 0.8), 0 0 60px
+      oklch(78% 0.14 75 / 0.5), 0 0 100px oklch(78% 0.14 75 / 0.3);
+  }
+  50% {
+    text-shadow: 0 0 50px oklch(78% 0.14 75 / 1), 0 0 100px
+      oklch(78% 0.14 75 / 0.8), 0 0 150px oklch(78% 0.14 75 / 0.5);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shimmer {
+  0%,
+  100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.petal {
+  position: fixed;
+  pointer-events: none;
+  border-radius: 50% 0 50% 0;
+  animation: floatDown linear infinite, sway ease-in-out infinite alternate;
+  z-index: 1;
+}
+
+.hani-glow {
+  animation: glowPulse 3s ease-in-out infinite;
+  color: oklch(35% 0.18 315);
+  -webkit-text-stroke: 1px oklch(78% 0.14 75);
+}
+
+.fade-in-up {
+  animation: fadeInUp 1s ease forwards;
+}
+
+.card-hover {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px oklch(68% 0.1 10 / 0.3);
+}
+
+.ornament-line {
+  height: 1px;
+  background: linear-gradient(
+    to left,
+    transparent,
+    oklch(78% 0.14 75),
+    transparent
+  );
+  margin: 4px auto;
+  width: 120px;
+}
